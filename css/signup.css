@@ -4,8 +4,8 @@ body {
   justify-content: center;
   align-items: center;
   min-height: 90vh;
-  position: fixed;
-  insert: 0;
+  position: absolute;
+  inset: 0;
 }
 .wrapper {
   display: flex;

@@ -1,0 +1,169 @@
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
+  background-color: var(--bg-primary);
+  background-image: url("../images/bg2.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  gap: 15px;
+}
+.header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.header img {
+  height: auto;
+  width: 100px;
+}
+.header h1{
+  font-size: 40px;
+  color: var(--text-brand);
+}
+.header p {
+  color: var(--text-secondary);
+}
+.formBox {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 85%;
+  padding: 10px 15px 5px 15px;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgb(31, 76, 205, 0.3);
+  background: transparent;
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.formBox h1 {
+  color: var(--text-primary);
+  margin: 0 0 2px 0;
+}
+.formBox h2 {
+  color: var(--text-secondary);
+  margin: 0 0 10px 0;
+}
+.formBox p {
+  color: #46536A;
+  margin: 0 0 10px 0;
+}
+.inputBoxEmail, .inputBoxPassword {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 40px;
+  border-radius: 15px;
+}
+.inputBoxEmail {
+  margin: 0 0 15px 0;
+}
+.inputBoxPassword {
+  margin: 0 0 10px 0;
+}
+.inputBoxEmail input, .inputBoxPassword input {
+  height: 100%;
+  width: 100%;
+  padding: 0 40px 0 40px;
+  border-radius: 15px;
+  color: var(--text-primary);
+  background-color: #ffffff;
+  border: 0.5px solid #8baeff;
+  font-size: 16px;
+}
+input:focus {
+  border: 1px solid #7189e8;
+  outline: none;
+  box-shadow: 0 0 0 1px rgba(113, 137, 232, 0.15);
+}
+input::placeholder {
+  color: var(--text-placeholder);
+  font-size: 14px;
+}
+.signinBtn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 45px;
+  width: 100%;
+  margin: 0 0 15px 0;
+  border-radius: 15px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  color: var(--text-white);
+  background: linear-gradient(to right, #087bff 0%, #4935d8 50%, #852bfa 100%);
+  transition:
+    background 5s ease,
+    transform 0.9s ease;
+}
+.signinBtn:hover {
+  background: linear-gradient(to left, #0555bd, #3022a8, #5e19bd);
+}
+.signinBtn:active {
+  transform: scale(0.95);
+  background: linear-gradient(to left, #0664d9, #3b2bcb, #7020d9);
+}
+.signinBtn.clicked {
+  background: linear-gradient(to left, #0664d9, #3b2bcb, #7020d9);
+  transform: scale(0.95);
+}
+.passwordVisibility {
+  position: absolute;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  right: 0;
+  margin-right: 10px;
+  background-color: transparent;
+  border: none;
+  height: 24px;
+}
+.svg {
+  position: absolute;
+  left: 0;
+  margin-left: 10px;
+}
+svg {
+  color: #405779;
+}
+.loader {
+  width: 13px;
+  height: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  display: none;
+  animation: spinner 1.3s ease-in-out infinite;
+  margin: 0 5px 0 5px;
+}
+@keyframes spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.passwordReset {
+  width: 100%;
+  text-align: end;
+  margin: 0 0 10px 0;
+  padding: 0 2px 0 0;
+}

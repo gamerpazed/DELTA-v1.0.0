@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/signup.css" />
+    <script src="js/icons.js" defer></script>
+    <script src="js/signup.js" defer></script>
+    <title>Sign Up • DELTA</title>
+  </head>
+
+  <body>
+    <div class="wrapper">
+      <div class="header">
+        <img src="images/logo.webp" />
+        <h1>DELTA</h1>
+        <p>Connect • Chat • Share</p>
+      </div>
+
+      <form id="form" class="formBox">
+        <h1>Create Account</h1>
+        <h2>Join DELTA and start messaging</h2>
+        <div class="inputBox">
+          <label class="svg" for="username" data-icon="user"></label>
+          <input id="username" type="text" placeholder="Username"/>
+        </div>
+        <div class="inputBox">
+          <label class="svg" for="email" data-icon="mail"></label>
+          <input id="email" type="email" placeholder="Email" required/>
+        </div>
+        <div class="inputBox">
+          <label class="svg" for="password" data-icon="lock"></label>
+          <input id="password" type="password" placeholder="Password" />
+          <button
+            id="passwordVisibility"
+            class="passwordVisibility"
+            type="button"
+            data-icon="eyeOn"
+          ></button>
+        </div>
+        <div class="inputBox">
+          <label class="svg" for="password" data-icon="lock"></label>
+          <input id="confirmPassword" type="password" placeholder="Confirm Password" />
+          <button
+            id="_passwordVisibility"
+            class="passwordVisibility"
+            type="button"
+            data-icon="eyeOn"
+          ></button>
+        </div>
+        <button id="signupBtn" class="signupBtn" type="submit">
+          <span id="loader" class="loader"></span>Create Account
+        </button>
+        <p>
+          Already have an account?
+          <a class="link" href="index.html">Sign In</a>
+        </p>
+      </form>
+    </div>
+  </body>
+</html>

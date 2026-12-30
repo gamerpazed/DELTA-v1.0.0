@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/app.css" />
+    <script src="js/icons.js" defer></script>
+    <script type="module" src="js/app.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <title>App • DELTA</title>
+  </head>
+
+  <body>
+    <div class="wrapper">
+      <button
+        id="addContact"
+        class="addContact"
+        type="button"
+        data-icon="add"
+      ></button>
+      <div id="topBar" class="topBar">
+        <div class="topTxt" id="topTxt">
+          <div>
+            <h1>Chats</h1>
+          </div>
+          <p>Your conversations.</p>
+        </div>
+        <div id="searchBox" class="searchBox">
+          <label class="svgS" for="searchBar" data-icon="search"></label>
+          <input id="searchBar" type="text" placeholder="Search chats.." />
+        </div>
+        <div id="contactHeading" class="contactHeading">
+          <div>
+            <span data-icon="contacts"></span>
+            <p>All Contacts</p>
+          </div>
+          <div id="contactCount" class="contactCount">0</div>
+        </div>
+        <div class="QRNav" id="QRNav">
+          <span>
+            <button id="backBtn" data-icon="arrowLeft"></button>
+            <div>
+              <h1>Scan & Connect</h1>
+              <p>Connect with people instantly.</p>
+            </div>
+          </span>
+          <span class="qr" data-icon="QR"></span>
+        </div>
+        <div id="qrTabs" class="qrTabs">
+          <button id="qrCodeBtn" type="button">My QR</button>
+          <button id="qrScannerBtn" type="button">Scan QR</button>
+        </div>
+      </div>
+
+      <div id="chatPage" class="chatPage">
+        <div id="chatList" class="chatList"></div>
+        <div id="emptyChatList" class="mid-bar">
+          <span data-icon="user"></span>
+          <p class="txt-one">No chats yet</p>
+          <div class="txt-two">
+            <p>Start a conversation with your contacts.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="contactPage" class="contactPage">
+        <div id="contactList" class="contactList"></div>
+        <div id="emptyContactList" class="mid-bar">
+          <span data-icon="contacts"></span>
+          <p class="txt-one">No contacts yet</p>
+          <div class="txt-two">
+            <p>Connect with people and build your network.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="discoverPage" class="discoverPage">
+        <div>
+          <h1>
+            <span data-icon="star"></span>
+            Personalize Your Experience</h1>
+          <div class="mergeBtn">
+            <button>
+              <span class="innerIcon" data-icon="halfMoon"></span>
+              <div>
+                <h2>Themes</h2>
+                <p>Switch between light and dark mode.</p>
+              </div>
+              <span data-icon="arrowRight"></span>
+            </button>
+            <button>
+              <span class="innerIcon" data-icon="palette"></span>
+              <div>
+                <h2>Accent Colors</h2>
+                <p>Create your preferred color.</p>
+              </div>
+              <span data-icon="arrowRight"></span>
+            </button>
+          </div>
+          
+          <button>
+            <span class="innerIcon" data-icon="accent"></span>
+              <div>
+                <h2>Appearance</h2>
+                <p>Adjust font size and interface.</p>
+              </div>
+              <span data-icon="arrowRight"></span>
+          </button>
+        </div>
+        
+        <div>
+          <h1>
+            <span data-icon="gamepad"></span>
+            Entertainment</h1>
+          <button>
+            <span class="innerIcon" data-icon="gamepad"></span>
+              <div>
+                <h2>Mini Games</h2>
+                <p>Play and have fun.</p>
+              </div>
+              <span data-icon="arrowRight"></span>
+          </button>
+        </div>
+        
+        <div>
+          <h1>
+            <span data-icon="megaphone"></span>
+            What's New</h1>
+          <button>
+            <span class="innerIcon" data-icon="stars"></span>
+              <div>
+                <h2>Discover DELTA features</h2>
+                <p>News, updates and helpful tips.</p>
+              </div>
+              <span data-icon="arrowRight"></span>
+          </button>
+        </div>
+        
+      </div>
+
+      <div id="settingsBox" class="settingsBox">
+        <button>
+          <span data-icon="user"></span>
+          <div class="settingsInfo">
+            <h2 settingsName>Account</h2>
+            <p settingsAbout>Manage your profile</p>
+          </div>
+          <span data-icon="arrowRight"></span>
+        </button>
+
+        <button>
+          <span data-icon="bell"></span>
+          <div class="settingsInfo">
+            <h2>Notifications</h2>
+            <p>Control your alerts</p>
+          </div>
+          <span data-icon="arrowRight"></span>
+        </button>
+
+        <button>
+          <span data-icon="palette"></span>
+          <div class="settingsInfo">
+            <h2>Appearance</h2>
+            <p>Light or dark mode</p>
+          </div>
+          <span data-icon="arrowRight"></span>
+        </button>
+
+        <button>
+          <span data-icon="shield"></span>
+          <div class="settingsInfo">
+            <h2>Privacy & Security</h2>
+            <p>Keep your account safe</p>
+          </div>
+          <span data-icon="arrowRight"></span>
+        </button>
+
+        <button>
+          <span data-icon="help"></span>
+          <div class="settingsInfo">
+            <h2>Help & Support</h2>
+            <p>Get help or contact us</p>
+          </div>
+          <span data-icon="arrowRight"></span>
+        </button>
+
+        <button>
+          <span data-icon="info"></span>
+          <div class="settingsInfo">
+            <h2>About DELTA</h2>
+            <p>Version 1.0.0</p>
+          </div>
+          <span data-icon="arrowRight"></span>
+        </button>
+
+        <button id="signoutBtn" class="signoutBtn">
+          <span data-icon="logout"></span>
+          <div>
+            <p>Log Out</p>
+          </div>
+        </button>
+      </div>
+
+      <div id="bottomNav" class="bottomNav">
+        <button id="chatsBtn">
+          <span class="svg" data-icon="chats"></span>
+          <p class="tabTxt">Chats</p>
+          <div class="dot"></div>
+        </button>
+        <button id="contactsBtn">
+          <span class="svg" data-icon="contacts"></span>
+          <p class="tabTxt">Contacts</p>
+          <div class="dot"></div>
+        </button>
+        <button id="discoverBtn">
+          <span class="svg" data-icon="discover"></span>
+          <p class="tabTxt">Discover</p>
+          <div class="dot"></div>
+        </button>
+        <button id="settingsBtn">
+          <span class="svg" data-icon="settings"></span>
+          <p class="tabTxt">Settings</p>
+          <div class="dot"></div>
+        </button>
+      </div>
+    </div>
+
+    <div id="qrSystem" class="qrSystem">
+      <div id="qrCodeContainer" class="qrCodeContainer">
+        <h1>Your QR Code</h1>
+        <div id="QRBox" class="QRBox"></div>
+        <p id="username">Username</p>
+        <p>Let someone scan this code to connect with you.</p>
+        <div class="qrActions">
+          <button id="saveQR"><span data-icon="download"></span>Save QR</button>
+          <button id="shareQR"><span data-icon="share"></span>Share</button>
+        </div>
+      </div>
+      <div id="qrScannerContainer" class="qrScannerContainer">
+        <div id="reader"></div>
+        <h1>Position QR Code inside the frame</h1>
+      </div>
+    </div>
+  </body>
+</html>

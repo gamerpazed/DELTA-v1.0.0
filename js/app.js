@@ -49,7 +49,7 @@ window.addEventListener("pageshow", () => {
 
   if (navigation.type === "back_forward") {
     if (!JSON.parse(localStorage.getItem("currentUser"))) {
-      document.title = "app • DELTA";
+      document.title = "Sign In • DELTA";
       document.body.style.display = "none";
       window.location.replace("index.html");
     }

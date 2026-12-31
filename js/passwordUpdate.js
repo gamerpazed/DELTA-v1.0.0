@@ -52,37 +52,41 @@ async function verifyEmail() {
       throw new Error(result.message);
     }
     setTimeout(function () {
-      verificationForm.style.transition = "opacity 0.7s ease-in-out";
-      verificationForm.style.visibility = "visible";
-      verificationForm.style.opacity = "1";
-      requestAnimationFrame(function () {
+      const emailIcon = (document.querySelector(".email-icon").innerHTML =
+        icons.emailSent);
+      setTimeout(function () {
+        verificationForm.style.transition = "opacity 0.7s ease-in-out";
+        verificationForm.style.visibility = "visible";
+        verificationForm.style.opacity = "1";
         requestAnimationFrame(function () {
-          setTimeout(function () {
-            verificationForm.style.opacity = "0";
+          requestAnimationFrame(function () {
             setTimeout(function () {
-              verificationForm.style.visibility = "hidden";
+              verificationForm.style.opacity = "0";
               setTimeout(function () {
-                verificationForm.style.display = "none";
-              }, 100);
-            }, 1000);
-          }, 500);
+                verificationForm.style.visibility = "hidden";
+                setTimeout(function () {
+                  verificationForm.style.display = "none";
+                }, 100);
+              }, 1000);
+            }, 500);
+          });
         });
-      });
-      form.style.transition = "opacity 0.7s ease-in-out";
-      form.style.opacity = "0";
-      requestAnimationFrame(function () {
+        form.style.transition = "opacity 0.7s ease-in-out";
+        form.style.opacity = "0";
         requestAnimationFrame(function () {
-          setTimeout(function () {
-            form.style.display = "flex";
-            form.style.visibility = "hidden";
+          requestAnimationFrame(function () {
             setTimeout(function () {
-              form.style.visibility = "visible";
-              form.style.opacity = "1";
+              form.style.display = "flex";
+              form.style.visibility = "hidden";
+              setTimeout(function () {
+                form.style.visibility = "visible";
+                form.style.opacity = "1";
+              }, 1500);
             }, 1500);
-          }, 1500);
+          });
         });
-      });
-    }, 10000);
+      }, 1500);
+    }, 5000);
     // Show successful verification screen
   } catch (error) {
     // Show verification error screen

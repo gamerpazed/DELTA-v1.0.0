@@ -10,6 +10,7 @@ import {
   contactList,
 } from "./modules/contacts.js";
 
+const signoutBtn = document.querySelector("#signoutBtn");
 const topBar = document.querySelector("#topBar");
 const qrSystem = document.querySelector("#qrSystem");
 const bottomNav = document.querySelector("#bottomNav");
@@ -61,7 +62,10 @@ if (navigation.type === "navigate") {
     createContactCard(savedData);
   });
 } else if (navigation.type === "back_forward") {
-  console.log("Back or Forward navigation");
+  if (!JSON.parse(localStorage.getItem("currentUser"))) {
+    document.body.style.display = "none";
+    window.location.href = "index.html";
+  }
 } else if (navigation.type === "prerender") {
   console.log("Page was prerendered");
 }
@@ -219,3 +223,8 @@ function openQRPage() {
     initualizedPages();
   });
 }
+
+signoutBtn.addEventListener("click", function () {
+  localStorage.removeItem("currentUser");
+  window.location.href = "index.html";
+});

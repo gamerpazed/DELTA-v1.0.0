@@ -170,10 +170,7 @@ function openQRPage() {
   qrCodeBtn.style.backgroundColor = "white";
   qrScannerBtn.style.color = "black";
   qrScannerBtn.style.backgroundColor = "transparent";
-  generateQRCode({
-    id: "12345",
-    username: "Kingford",
-  });
+  generateQRCode(JSON.parse(localStorage.getItem("currentUser")));
   qrSystem.style.display = "flex";
   localStorage.setItem("QRPage", "true");
   QRPage = localStorage.getItem("QRPage");
@@ -197,10 +194,7 @@ function openQRPage() {
     qrCodeBtn.style.backgroundColor = "white";
     qrScannerBtn.style.color = "black";
     qrScannerBtn.style.backgroundColor = "transparent";
-    generateQRCode({
-      id: "12345",
-      username: "Kingford",
-    });
+    generateQRCode(JSON.parse(localStorage.getItem("currentUser")));
     stopQRScanner();
   });
   qrScannerBtn.addEventListener("click", function () {

@@ -45,14 +45,10 @@ let QRPage = localStorage.getItem("QRPage") || "false";
 
 
 window.addEventListener("pageshow", () => {
-  const navigation = performance.getEntriesByType("navigation")[0];
-
-  if (navigation.type === "back_forward") {
-    if (!JSON.parse(localStorage.getItem("currentUser"))) {
-      document.title = "Sign In • DELTA";
-      document.body.style.display = "none";
-      window.location.replace("index.html");
-    }
+  if (!JSON.parse(localStorage.getItem("currentUser"))) {
+    document.title = "Sign In • DELTA";
+    document.body.style.display = "none";
+    window.location.replace("index.html");
   }
 });
 

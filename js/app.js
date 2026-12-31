@@ -46,6 +46,7 @@ let QRPage = localStorage.getItem("QRPage") || "false";
 
 function checkUser() {
   if (!JSON.parse(localStorage.getItem("currentUser"))) {
+    document.title = "Sign In • DELTA";
     document.body.style.display = "none";
     window.location.replace("index.html");
   }

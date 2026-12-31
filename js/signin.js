@@ -8,15 +8,17 @@ const signinBtn = document.querySelector("#signinBtn");
 const navigation = performance.getEntriesByType("navigation")[0];
 
 
+window.addEventListener("pageshow", () => {
+  const navigation = performance.getEntriesByType("navigation")[0];
 
-function checkUser() {
-  if (JSON.parse(localStorage.getItem("currentUser"))) {
+  if (navigation.type === "back_forward") {
+    if (JSON.parse(localStorage.getItem("currentUser"))) {
     document.title = "App • DELTA";
     document.body.style.display = "none";
     window.location.replace("app.html");
   }
-}
-window.addEventListener("pageshow", checkUser);
+  }
+});
 
 if (navigation.type === "navigate") {
   if (JSON.parse(localStorage.getItem("currentUser"))) {

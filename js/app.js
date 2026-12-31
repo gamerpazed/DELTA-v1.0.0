@@ -43,10 +43,7 @@ const lastActiveTab = localStorage.getItem("activeTab");
 let activeTab = tabs[0];
 let QRPage = localStorage.getItem("QRPage") || "false";
 
-if (!JSON.parse(localStorage.getItem("currentUser"))) {
-    document.body.style.display = "none";
-    window.location.href = "index.html";
-  }
+
 if (navigation.type === "navigate") {
   localStorage.removeItem("activeTab");
   localStorage.removeItem("QRPage");
@@ -66,7 +63,10 @@ if (navigation.type === "navigate") {
     createContactCard(savedData);
   });
 } else if (navigation.type === "back_forward") {
-  
+  if (!JSON.parse(localStorage.getItem("currentUser"))) {
+    document.body.style.display = "none";
+    window.location.href = "index.html";
+  }
 } else if (navigation.type === "prerender") {
   console.log("Page was prerendered");
 }

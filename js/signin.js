@@ -9,6 +9,14 @@ const navigation = performance.getEntriesByType("navigation")[0];
 
 
 
+function checkUser() {
+  if (JSON.parse(localStorage.getItem("currentUser"))) {
+    document.body.style.display = "none";
+    window.location.replace("app.html");
+  }
+}
+window.addEventListener("pageshow", checkUser);
+
 if (navigation.type === "navigate") {
   if (JSON.parse(localStorage.getItem("currentUser"))) {
     document.body.style.display = "none";

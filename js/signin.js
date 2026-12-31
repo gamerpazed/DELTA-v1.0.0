@@ -18,6 +18,7 @@ if (navigation.type === "navigate") {
   if (JSON.parse(localStorage.getItem("currentUser"))) {
     document.body.style.display = "none";
     window.location.href = "app.html";
+alert("GO BACK");
   }
 }
 

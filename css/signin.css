@@ -21,7 +21,7 @@ body {
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
-  margin: 0 0 150px 0;
+  padding: 0 0 150px 0;
 }
 .header {
   display: flex;

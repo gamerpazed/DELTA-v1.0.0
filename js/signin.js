@@ -12,7 +12,7 @@ const navigation = performance.getEntriesByType("navigation")[0];
 function checkUser() {
   if (JSON.parse(localStorage.getItem("currentUser"))) {
     document.body.style.display = "none";
-    window.location.replace("app.html");
+    window.close();
   }
 }
 window.addEventListener("pageshow", checkUser);

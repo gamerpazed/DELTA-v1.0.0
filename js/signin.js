@@ -13,10 +13,10 @@ window.addEventListener("pageshow", () => {
 
   if (navigation.type === "back_forward") {
     if (JSON.parse(localStorage.getItem("currentUser"))) {
-    document.title = "App • DELTA";
-    document.body.style.display = "none";
-    window.location.replace("app.html");
-  }
+      document.title = "App • DELTA";
+      document.body.style.display = "none";
+      window.location.replace("app.html");
+    }
   }
 });
 

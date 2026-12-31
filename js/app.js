@@ -44,6 +44,15 @@ let activeTab = tabs[0];
 let QRPage = localStorage.getItem("QRPage") || "false";
 
 
+function checkUser() {
+  if (!JSON.parse(localStorage.getItem("currentUser"))) {
+    document.body.style.display = "none";
+    window.location.replace("index.html");
+  }
+}
+
+window.addEventListener("pageshow", checkUser);
+
 if (navigation.type === "navigate") {
   localStorage.removeItem("activeTab");
   localStorage.removeItem("QRPage");

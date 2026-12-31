@@ -11,6 +11,7 @@ const navigation = performance.getEntriesByType("navigation")[0];
 
 function checkUser() {
   if (JSON.parse(localStorage.getItem("currentUser"))) {
+    document.title = "App • DELTA";
     document.body.style.display = "none";
     window.location.replace("app.html");
   }

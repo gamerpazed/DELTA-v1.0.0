@@ -5,6 +5,21 @@ const password = document.querySelector("#password");
 const passwordVisibility = document.querySelector("#passwordVisibility");
 const loader = document.querySelector("#loader");
 const signinBtn = document.querySelector("#signinBtn");
+const navigation = performance.getEntriesByType("navigation")[0];
+
+
+
+if (navigation.type === "navigate") {
+  if (JSON.parse(localStorage.getItem("currentUser"))) {
+    document.body.style.display = "none";
+    window.location.href = "app.html";
+  }
+} else if (navigation.type === "back_forward") {
+  if (JSON.parse(localStorage.getItem("currentUser"))) {
+    document.body.style.display = "none";
+    window.location.href = "app.html";
+  }
+}
 
 userEmail.addEventListener("input", function () {
   this.value = this.value.trimStart().toLowerCase();

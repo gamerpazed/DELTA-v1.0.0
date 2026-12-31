@@ -9,14 +9,10 @@ const navigation = performance.getEntriesByType("navigation")[0];
 
 
 window.addEventListener("pageshow", () => {
-  const navigation = performance.getEntriesByType("navigation")[0];
-
-  if (navigation.type === "back_forward") {
-    if (JSON.parse(localStorage.getItem("currentUser"))) {
-      document.title = "App • DELTA";
-      document.body.style.display = "none";
-      window.location.replace("app.html");
-    }
+  if (JSON.parse(localStorage.getItem("currentUser"))) {
+    document.title = "App • DELTA";
+    document.body.style.display = "none";
+    window.location.replace("app.html");
   }
 });
 

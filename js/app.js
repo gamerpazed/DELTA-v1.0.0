@@ -47,7 +47,7 @@ let QRPage = localStorage.getItem("QRPage") || "false";
 function checkUser() {
   if (!JSON.parse(localStorage.getItem("currentUser"))) {
     document.body.style.display = "none";
-    window.location.replace("index.html");
+    window.close();
   }
 }
 

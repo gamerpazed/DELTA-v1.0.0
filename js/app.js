@@ -44,15 +44,17 @@ let activeTab = tabs[0];
 let QRPage = localStorage.getItem("QRPage") || "false";
 
 
-function checkUser() {
-  if (!JSON.parse(localStorage.getItem("currentUser"))) {
-    document.title = "Sign In • DELTA";
-    document.body.style.display = "none";
-    window.location.replace("index.html");
-  }
-}
+window.addEventListener("pageshow", () => {
+  const navigation = performance.getEntriesByType("navigation")[0];
 
-window.addEventListener("pageshow", checkUser);
+  if (navigation.type === "back_forward") {
+    if (JSON.parse(localStorage.getItem("currentUser"))) {
+      document.title = "app • DELTA";
+      document.body.style.display = "none";
+      window.location.replace("app.html");
+    }
+  }
+});
 
 if (navigation.type === "navigate") {
   localStorage.removeItem("activeTab");

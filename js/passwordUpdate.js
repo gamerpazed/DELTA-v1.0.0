@@ -40,7 +40,7 @@ function loaderInitualization(loader, Btn) {
 spin();
 async function verifyEmail() {
   try {
-    const response = await fetch(`${API_URL}/verify-email`, {
+    const response = await fetch(`${API_URL}/api/reset-password`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -129,9 +129,9 @@ form.addEventListener("submit", async function (event) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        token: token,
-        newPassword: password,
-      }),
+  token: token,
+  new_password: password,
+}),
     });
     const result = await response.json();
     if (!response.ok) {

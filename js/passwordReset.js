@@ -36,13 +36,14 @@ form.addEventListener("submit", async function (event) {
 
 async function submitEmail() {
   try {
-    const response = await fetch(`${API_URL}/forgot-password`, {
+    const response = await fetch(`${API_URL}/api/forgot-password`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ userEmail }),
-    });
+      body: JSON.stringify({
+  email: userEmail.value.trim().toLowerCase()
+}),
     const result = await response.json();
     if (!response.ok || !result.success) {
       loaderInitualization();

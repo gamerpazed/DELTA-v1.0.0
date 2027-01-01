@@ -37,9 +37,9 @@ export function createContactCard(contactData) {
     `Guest ${contactData.username}`;
   contact.querySelector(".previousTxt").textContent =
     `HI IM ${contactData.username}`;
-  const chat = contact.cloneNode(true);
+  //const chat = contact.cloneNode(true);
   contactList.prepend(contact);
-  chatList.prepend(chat);
+  //chatList.prepend(chat);
   loadIcons();
   contactCount.textContent = `${savedContacts.length}`;
   //check();

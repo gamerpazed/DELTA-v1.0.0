@@ -1,4 +1,4 @@
-import {checkContact} from "./contacts.js"
+import { checkContact } from "./contacts.js";
 
 const QRBox = document.querySelector("#QRBox");
 const reader = document.querySelector("#reader");
@@ -28,9 +28,16 @@ export async function startQRScanner() {
       { facingMode: "environment" },
       {
         fps: 10,
-        qrbox: {
-          width: 200,
-          height: 250,
+
+        qrbox: (viewfinderWidth, viewfinderHeight) => {
+          const size = Math.floor(
+            Math.min(viewfinderWidth, viewfinderHeight) * 0.6,
+          );
+
+          return {
+            width: size,
+            height: size,
+          };
         },
       },
       async function (decodedText, decodedResult) {

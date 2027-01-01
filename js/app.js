@@ -175,10 +175,10 @@ function openQRPage() {
   let qrScanner = localStorage.getItem("qrScannerActive") || "false";
   qrCodeContainer.style.display = "flex";
   qrScannerContainer.style.display = "none";
-  qrCodeBtn.style.color = "blue";
-  qrCodeBtn.style.backgroundColor = "white";
-  qrScannerBtn.style.color = "black";
-  qrScannerBtn.style.backgroundColor = "transparent";
+  qrCodeBtn.style.color = "#FFFFFF";
+  qrCodeBtn.style.backgroundColor = "#1769F5";
+  qrScannerBtn.style.color = "#19243A";
+  qrScannerBtn.style.backgroundColor = "#F0F3F9";
   generateQRCode(JSON.parse(localStorage.getItem("currentUser")));
   qrSystem.style.display = "flex";
   localStorage.setItem("QRPage", "true");
@@ -195,27 +195,29 @@ function openQRPage() {
   QRNav.style.display = "flex";
 
   qrCodeBtn.addEventListener("click", function () {
+    qrSystem.style.marginTop = "140px";
     qrCodeContainer.style.display = "flex";
     qrScannerContainer.style.display = "none";
     localStorage.setItem("qrCodeActive", "true");
     localStorage.setItem("qrScannerActive", "false");
-    qrCodeBtn.style.color = "blue";
-    qrCodeBtn.style.backgroundColor = "white";
-    qrScannerBtn.style.color = "black";
-    qrScannerBtn.style.backgroundColor = "transparent";
+    qrCodeBtn.style.color = "#FFFFFF";
+    qrCodeBtn.style.backgroundColor = "#1769F5";
+    qrScannerBtn.style.color = "#19243A";
+    qrScannerBtn.style.backgroundColor = "#F0F3F9";
     generateQRCode(JSON.parse(localStorage.getItem("currentUser")));
     stopQRScanner();
   });
   qrScannerBtn.addEventListener("click", function () {
+    qrSystem.style.marginTop = "125px";
     qrScannerContainer.style.display = "flex";
     qrCodeContainer.style.display = "none";
     localStorage.setItem("qrCodeActive", "false");
     localStorage.setItem("qrScannerActive", "true");
 
-    qrScannerBtn.style.color = "blue";
-    qrScannerBtn.style.backgroundColor = "white";
-    qrCodeBtn.style.color = "black";
-    qrCodeBtn.style.backgroundColor = "transparent";
+    qrScannerBtn.style.color = "#FFFFFF";
+    qrScannerBtn.style.backgroundColor = "#1769F5";
+    qrCodeBtn.style.color = "#19243A";
+    qrCodeBtn.style.backgroundColor = "#F0F3F9";
     startQRScanner();
   });
   backBtn.addEventListener("click", function () {

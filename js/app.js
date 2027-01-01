@@ -131,7 +131,7 @@ function initualizedPages() {
       topTxt.querySelector("p").textContent = "Your conversations.";
       searchBox.style.display = "flex";
       chatPage.style.display = "flex";
-      /*if (savedContacts.length) {
+      if (false/*savedContacts.length*/) {
         chatList.style.display = "block";
         emptyChatList.style.display = "none";
         chatPage.style.marginTop = "0px";
@@ -139,7 +139,7 @@ function initualizedPages() {
         chatList.style.display = "none";
         emptyChatList.style.display = "flex";
         chatPage.style.marginTop = "95px";
-      }*/
+      }
     } else if (activeTab === tabs[1]) {
       searchBox.style.display = "flex";
       topTxt.querySelector("h1").textContent = "Contacts";
